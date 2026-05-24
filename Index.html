@@ -1,0 +1,525 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>RentHouse App - Maya Order</title>
+    <style>
+        /* Sirna Hundaa (Mobile App Native Look) */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* App Bar */
+        .app-bar {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .app-bar h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+<script><!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>RentHouse App - Maya Order</title>
+    <style>
+        /* Sirna Hundaa (Mobile App Native Look) */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* App Bar */
+        .app-bar {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .app-bar h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .app-bar p {
+            margin: 5px 0 0 0;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .app-content {
+            padding: 15px;
+            padding-bottom: 30px;
+        }
+
+        /* Mobile Form Section */
+        .form-section {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            border: 2px solid #2ecc71;
+        }
+
+        .form-section h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: #fff;
+        }
+
+        /* Cadastral ID Builder Style */
+        .parcel-id-builder {
+            background-color: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .parcel-inputs {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .parcel-inputs input {
+            text-align: center;
+            padding: 10px 5px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .readonly-input {
+            background-color: #e2e8f0 !important;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            cursor: not-allowed;
+        }
+
+        .parcel-dash {
+            font-weight: bold;
+            color: #d97706;
+        }
+
+        .section-divider {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #718096;
+            text-transform: uppercase;
+            margin: 15px 0 10px 0;
+            letter-spacing: 0.5px;
+            border-left: 3px solid #3498db;
+            padding-left: 8px;
+        }
+
+        .area-result {
+            background-color: #ecfdf5 !important;
+            border: 1px solid #a7f3d0 !important;
+            font-weight: bold;
+            color: #065f46 !important;
+        }
+
+        .price-per-m2-box {
+            background-color: #eff6ff !important;
+            border: 1px solid #bfdbfe !important;
+            font-weight: bold;
+            color: #1d4ed8 !important;
+        }
+
+        /* Saanduqa Komishinii */
+        .commission-box {
+            border: 1px solid #f472b6 !important;
+            background-color: #fdf2f8 !important;
+            font-weight: bold;
+            color: #db2777 !important;
+        }
+
+        /* CARD BEEKSIŠAA (ADVERTISEMENT) */
+        .preview-title {
+            margin-top: 25px;
+            color: #2c3e50;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ad-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #2c3e50;
+            transition: all 0.3s ease;
+        }
+
+        .ad-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .ad-price-tags-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: flex-end;
+        }
+
+        .ad-price-tag {
+            background-color: #e11d48;
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+
+        .ad-commission-tag {
+            background-color: #db2777;
+            color: white;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+
+        .ad-body p {
+            margin: 6px 0;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .ad-body strong {
+            color: #1e293b;
+        }
+
+        .tenant-info-section {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+            background-color: #f8fafc;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        /* Naannoo Ragaa Keessanii (Admin Bank Detail) */
+        .admin-bank-section {
+            margin-top: 12px;
+            padding: 10px;
+            background-color: #f0fdf4;
+            border: 1px dashed #4ade80;
+            border-radius: 8px;
+        }
+
+        .loved-badge {
+            display: inline-block;
+            background-color: #fff1f2;
+            color: #e11d48;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #2ecc71;
+            color: white;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(46, 204, 113, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-bar">
+        <h1>RentHouse App</h1>
+        <p>Magaalaa Maayaa - Caasaa Galmee Haaraa</p>
+    </div>
+
+    <div class="app-content">
+
+        <section class="form-section">
+            <h3>Galmee Manaa (Order: Maayaa)</h3>
+            <form action="#" method="POST" onsubmit="alert('Beeksisni Keessan Ergameera!'); return false;">
+                
+                <div class="parcel-id-builder">
+                    <label style="color: #d97706; font-weight: bold; display: block; margin-bottom: 8px;">
+                        Lakkofsa Addaa Manaa (Unique Parcel ID)
+                    </label>
+                    <div class="parcel-inputs">
+                        <input type="text" value="OR" readonly class="readonly-input" style="width: 15%; text-transform: uppercase;">
+                        <span class="parcel-dash">-</span>
+                        <input type="text" value="065" readonly class="readonly-input" style="width: 18%;">
+                        <span class="parcel-dash">-</span>
+                        
+                        <input type="text" id="p_ganda" placeholder="Ganda" maxlength="2" inputmode="numeric" oninput="herregiHundumaa()" required style="width: 18%; border: 1px solid #cbd5e1;">
+                        <span class="parcel-dash">-</span>
+                        
+                        <input type="text" id="p_ollaa" placeholder="Ollaa" maxlength="2" inputmode="numeric" oninput="herregiHundumaa()" required style="width: 17%; border: 1px solid #cbd5e1;">
+                        <span class="parcel-dash">-</span>
+                        
+                        <input type="text" id="p_block" placeholder="Block" maxlength="2" inputmode="numeric" oninput="herregiHundumaa()" required style="width: 17%; border: 1px solid #cbd5e1;">
+                        <span class="parcel-dash">-</span>
+                        
+                        <input type="text" id="p_parcel" placeholder="Parcel" maxlength="3" inputmode="numeric" oninput="herregiHundumaa()" required style="width: 20%; border: 1px solid #cbd5e1;">
+                    </div>
+                </div>
+
+                <div class="section-divider">I. Argama Manaa (Location)</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kutaa Magaalaa</label>
+                        <select id="sub_city" required onchange="herregiHundumaa()">
+                            <option value="">Kutaa filadhu...</option>
+                            <option value="Adeelee">Adeelee</option>
+                            <option value="Haroomayaa">Haroomayaa</option>
+                            <option value="Awadaay">Awadaay</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ganda / Kaabelee</label>
+                        <select id="ganda_select" required onchange="herregiHundumaa()">
+                            <option value="">Ganda filadhu...</option>
+                            <option value="Ganda 01">Ganda 01</option>
+                            <option value="Ganda 02">Ganda 02</option>
+                            <option value="Ganda 03">Ganda 03</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-divider">II. Haala fi Bal'ina Kutaa (Class Info)</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Lakkofsa Kutaa (Room No.)</label>
+                        <input type="text" id="room_number" placeholder="Fkn. Room-01" oninput="herregiHundumaa()" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dalgee Metiraan (Width)</label>
+                        <input type="number" step="0.01" id="room_width" placeholder="Fkn. 4" oninput="herregiHundumaa()" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Dheerina Metiraan (Length)</label>
+                        <input type="number" step="0.01" id="room_height" placeholder="Fkn. 5" oninput="herregiHundumaa()" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Bal'ina Guutuu (Total Area)</label>
+                        <input type="text" id="room_area" class="readonly-input area-result" placeholder="Ofiin herregama" readonly>
+                    </div>
+                </div>
+
+                <div class="section-divider">III. Ragaa Abbaa Manaa (Landlord)</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Maqaa Abbaa Manaa</label>
+                        <input type="text" id="landlord_name" required placeholder="Maqaa keessan" oninput="herregiHundumaa()">
+                    </div>
+                    <div class="form-group">
+                        <label>Lakk. Bilbilaa</label>
+                        <input type="tel" id="landlord_phone" required placeholder="+2519..." oninput="herregiHundumaa()">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Sadarkaa Kireessaa</label>
+                    <select id="landlord_status" onchange="herregiHundumaa()">
+                        <option value="Normal">Kireessaa Idilee</option>
+                        <option value="Loved">❤️ Kireessaa Jaallatamaa (Top Rated)</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Filadhirruu Baankii</label>
+                        <select id="bank_name" onchange="herregiHundumaa()">
+                            <option value="">Baankii filadhu...</option>
+                            <option value="Commercial Bank of Ethiopia (CBE)">Commercial Bank of Ethiopia (CBE)</option>
+                            <option value="Awash Bank">Awash Bank</option>
+                            <option value="Cooperative Bank of Oromia (Coop)">Cooperative Bank of Oromia (Coop)</option>
+                            <option value="Dashen Bank">Dashen Bank</option>
+                            <option value="Telebirr">Telebirr</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Lakk. Herrega Baankii</label>
+                        <input type="text" id="bank_account" placeholder="Lakkofsa herregaa" oninput="herregiHundumaa()">
+                    </div>
+                </div>
+
+                <div class="section-divider">IV. Ragaa Abbaa Kiireffatu (Tenant)</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Maqaa Abbaa Kiireffatu</label>
+                        <input type="text" id="tenant_name" placeholder="Yoo jiraate galmeessi" oninput="herregiHundumaa()">
+                    </div>
+                    <div class="form-group">
+                        <label>Lakk. Bilbilaa Kireeffataa</label>
+                        <input type="tel" id="tenant_phone" placeholder="Lakkofsa bilbilaa" oninput="herregiHundumaa()">
+                    </div>
+                </div>
+
+                <div class="section-divider">V. Kaffaltii fi Gatii Bal'inaa</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gatii Guutuu (Price - ETB / Ji'aan)</label>
+                        <input type="number" id="rent_price" required placeholder="Gatii mana barreessa" oninput="herregiHundumaa()">
+                    </div>
+                    <div class="form-group">
+                        <label>Gatii Meetira 1 ($ETB / m²)</label>
+                        <input type="text" id="price_per_m2" class="readonly-input price-per-m2-box" placeholder="Ofiin herregama" readonly>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label style="color:#db2777; font-weight: bold;">Gatii Komishinii Guutuu (Auto Commission - ETB)</label>
+                    <input type="text" id="commission_price" class="readonly-input commission-box" placeholder="Gatiin mana yeroo galamu ofiin herrega" readonly>
+                </div>
+                
+                <button type="submit" class="btn-submit">Magaalaa Maayaatti Galmeessi</button>
+            </form>
+        </section>
+
+        <div class="preview-title">📢 Beeksisa Mana Haaraa (Live Preview)</div>
+        <div class="ad-card" id="ad_card_section">
+            <div class="ad-header">
+                <div>
+                    <div id="view_status" class="loved-badge" style="display:none;">❤️ Kireessaa Jaallatamaa</div>
+                    <h4 id="view_title" style="margin:0; color:#2c3e50; font-size:1.2rem;">🏢 Mana Kireeyfamu</h4>
+                    <p id="view_upi" style="margin:5px 0 0 0; font-size:0.85rem; color:#64748b; font-weight:bold;">ID: OR-065-XX-XX-XX-XXX</p>
+                </div>
+                <div class="ad-price-tags-wrapper">
+                    <div class="ad-price-tag"><span id="view_price">0</span> ETB</div>
+                    <div class="ad-commission-tag" id="view_commission_wrapper" style="display: none;">
+                        🎁 Komishinii Guutuu: <span id="view_commission">0</span> ETB
+                    </div>
+                </div>
+            </div>
+            <div class="ad-body">
+                <p>📍 <strong>Argama:</strong> Magaalaa Maayaa, <span id="view_location">---, ---</span></p>
+                <p>🔑 <strong>Kutaa:</strong> No. <span id="view_room">---</span> (<span id="view_area">0.00 m²</span>)</p>
+                <p>📐 <strong>Gatii Iskuweer Meetiraa:</strong> <span id="view_m2_price" style="color:#1d4ed8; font-weight:bold;">0.00 ETB/m²</span></p>
+                <p>👤 <strong>Abbaa Manaa (Landlord):</strong> <span id="view_landlord">---</span> (<span id="view_phone">---</span>)</p>
+                
+                <p>🏦 <strong>Baankii Kireessaa:</strong> <span id="view_bank">---</span> (<span id="view_account">---</span>)</p>
+                
+                <div class="tenant-info-section">
+                    <p style="margin: 0; font-size: 0.9rem; color: #475569;">
+                        👥 <strong>Ragaa Kireeffataa (Tenant):</strong> 
+                        <span id="view_tenant" style="color: #b91c1c; font-weight: bold;">Hanga ammaa hin kireeffamne (Banaadha)</span>
+                    </p>
+                </div>
+
+                <div class="admin-bank-section">
+                    <p style="margin: 0; font-size: 0.85rem; color: #166534; font-weight: bold;">💼 Giddu-galeessa Komishinii (Admin Details):</p>
+                    <p style="margin: 4px 0 0 0; font-size: 0.85rem; color: #1e293b;">📞 <strong>Bilbila:</strong> +251 9XX XX XX XX</p>
+                    <p style="margin: 2px 0 0 0; font-size: 0.85rem; color: #1e293b;">🏦 <strong>Baankii (CBE):</strong> 1000XXXXXXXXX</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function herregiHundumaa() {
+            var gandaId = document.getElementById('p_ganda').value || "XX";
+            var ollaaId = document.getElementById('p_ollaa').value || "XX";
+            var blockId = document.getElementById('p_block').value || "XX";
+            var parcelId = document.getElementById('p_parcel').value || "XXX";
+            
+            var subCity = document.getElementById('sub_city').value || "---";
+            var gandaName = document.getElementById('ganda_select').value || "---";
+            
+            var roomNo = document.getElementById('room_number').value || "---";
+            var dalgee = parseFloat(document.getElementById('room_width').value) || 0;
+            var dheerina = parseFloat(document.getElementById('room_height').value) || 0;
+            
+            var landlord = document.getElementById('landlord_name').value || "---";
+            var phone = document.getElementById('landlord_phone').value || "---";
+            var status = document.getElementById('landlord_status').value;
+            
+            var bName = document.getElementById('bank_name').value || "---";
+            var bAccount = document.getElementById('bank_account').value || "---";
+            
+            var tenantName = document.getElementById('tenant_name').value;
+            var tenantPhone = document.getElementById('tenant_phone').value;
+            
+            var gatiiGuutuu = parseFloat(document.getElementById('rent_price').value) || 0;
+
+            // Herrega Bal'inaa (Width * Length)
+            var balina = dalgee * dheerina;
+
+            // --- HERREGA AUTOMATIC KOMISHINII (Kireessaa 200 + Kireeffataa 500) ---
+            var komishiniiGatii = 0;
+            if (gatiiGuutuu > 0) {
+                komishiniiGatii = 200 + 500; 
+                document.
+</script>
